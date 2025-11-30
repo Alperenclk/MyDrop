@@ -1,0 +1,79 @@
+🚀 Proje Planı: "Akıllı Gardırop Asistanı" (Smart Wardrobe Assistant)
+
+1. 🎯 Proje Özeti ve Amacı
+Proje Adı: Akıllı Gardırop Asistanı: Çoklu-Görevli CNN ve VLM Muhakemesi ile Kişiselleştirilmiş Moda Deneyimi
+
+Problem: Kullanıcıların gardıroplarındaki kıyafetleri yönetmekte zorlanması, kombin yapma konusunda kararsızlık yaşaması ve çevrimiçi alışverişlerde uyumluluk endişesi taşıması.
+
+Çözüm (Ürün Vizyonu): Yapay zeka destekli, uçtan uca bir gardırop yönetim ve stil danışmanlığı sistemi.
+- Dijitalleştirme: Kıyafetlerin fotoğrafını çekip otomatik olarak etiketleyerek (kategori, renk, stil) sanal gardıroba ekleme.
+- Akıllı Kombin: Görsel uyumluluk analizi ile mevcut parçalardan outfit önerileri sunma.
+- VLM Asistanı: Doğal dil ile (örn: "Yarınki iş görüşmesi için ne giyebilirim?") etkileşime geçilebilen bir stil danışmanı.
+
+Akademik Amaç:
+Bu proje, iki farklı ders kapsamında geliştirilecek modüllerden oluşur ve modern Computer Vision literatüründeki "Hybrid AI" (Klasik Derin Öğrenme + Generative AI) yaklaşımını benimser.
+1. Nesne Tanıma Dersi: Görüntü işleme, nesne tespiti (Object Detection) ve çoklu-görevli sınıflandırma (Multi-Task Classification).
+2. Computer Vision Dersi: Görsel-Dil Modelleri (VLM) ile üst düzey görsel muhakeme (Visual Reasoning).
+
+---
+
+2. 🧩 Modül 1: "Nesne Tanıma" Dersi Projesi (Core Perception Module)
+Bu modül, sistemin "gözü" ve "beyni"dir. Ham görüntüyü anlamlandırır ve yapılandırılmış veriye dönüştürür.
+
+Proje Adı: Moda Görüntüleri için YOLO Destekli Çoklu-Görevli (Multi-Task) Sınıflandırma Mimarisi
+
+Hedef: Gürültülü arka plana sahip kullanıcı fotoğraflarından ilgili kıyafeti tespit edip kırpmak (Detection) ve bu kıyafete ait öznitelikleri (Kategori, Stil, Renk) tek bir geçişte tahmin etmek (Classification).
+
+Teknik Mimari ve İş Akışı (SOTA Yaklaşımı):
+
+- Heads (Başlar): Ortak öznitelik vektörü 3 ayrı kola ayrılır:
+  1. Kategori Head (Softmax): 50 sınıf (Tişört, Gömlek, Etek...).
+  2. Stil Head (Sigmoid/Softmax): 10+ sınıf (Spor, Klasik, Vintage...).
+  3. Renk Head (Softmax): 15+ sınıf (Kırmızı, Mavi, Pastel...).
+- Loss Function: Ağırlıklı Çoklu Kayıp Fonksiyonu (Weighted Multi-Task Loss).
+  `L_total = λ1 * L_category + λ2 * L_style + λ3 * L_color`
+
+D. Açıklanabilirlik (Explainability) - *Akademik Rapor İçin Kritik*
+- Grad-CAM: Modelin karar verirken görüntünün neresine odaklandığını (örn: renk için kumaş dokusuna, kategori için yaka/kol şekline) ısı haritası ile görselleştirme.
+
+Modül Çıktısı:
+Girdi: Ham fotoğraf.
+Çıktı: Kırpılmış temiz görüntü + JSON: `{"bbox": [x,y,w,h], "kategori": "Blazer", "stil": "Smart Casual", "renk": "Lacivert"}`
+
+---
+
+3. 🧠 Modül 2: "Computer Vision" Dersi Projesi (VLM Reasoning Module)
+Modül 1'den gelen yapılandırılmış veriyi ve görseli kullanarak "akıl yürüten" katman.
+
+Araştırma Konusu: Hibrit Yapay Zeka ile Kişiselleştirilmiş Stil Danışmanlığı ve Görsel Uyumluluk Analizi
+
+Teknolojiler:
+- VLM: LLaVA-1.5 (veya 1.6), BLIP-2 veya GPT-4o (API).
+- Vektör Veritabanı: ChromaDB veya Faiss (Kıyafetleri vektör uzayında saklamak ve benzerlik araması yapmak için).
+- Segmentasyon (Opsiyonel): `rembg` (U-2-Net) ile sunum kalitesinde dekupe görseller.
+
+Senaryolar:
+1. Akıllı Gardırop Sorgusu (RAG - Retrieval Augmented Generation):
+   - Kullanıcı: "Hafta sonu pikniğe gideceğim, gardırobumdan ne giyebilirim?"
+   - Sistem: Modül 1 etiketleri ile "Spor/Rahat" parçaları filtreler -> VLM bu parçalar arasından renk uyumu olanları seçer -> Kombin önerir.
+
+2. Görsel Uyumluluk (Compatibility):
+   - Kullanıcı: (Mağazada bir etek fotoğrafı çeker) "Bu etek benim mavi gömleğimle uyar mı?"
+   - Sistem: Vektör veritabanından "mavi gömlek" bulunur. VLM, iki görseli yan yana analiz eder ve stil/renk teorisine göre yorum yapar.
+
+---
+
+4. 🛠️ Teknoloji Yığını (Tech Stack)
+- Dil: Python 3.10+
+- Deep Learning: PyTorch, PyTorch Lightning (Yapılandırılmış eğitim döngüsü için).
+- Object Detection: Ultralytics YOLOv8/v11.
+- Augmentation: Albumentations.
+- MLOps: Weights & Biases (W&B) (Deney takibi ve grafikler için - Raporlamada çok şık durur).
+- Arayüz: Streamlit veya Gradio.
+
+5. 📅 Aşama 1 Planlaması (Nesne Tanıma Dersi İçin)
+Bu aşama, Modül 1'in inşasına odaklanır.
+1. Veri Seti İndirme ve Analiz: DeepFashion alt kümelerinin incelenmesi.
+2. Preprocessing Pipeline Kurulumu: YOLO ile otomatik kırpma scriptinin yazılması.
+3. Model Eğitimi: EfficientNetV2 tabanlı Multi-Head modelin kodlanması ve eğitilmesi.
+4. Değerlendirme ve Raporlama: Confusion Matrix, F1-Score tabloları ve Grad-CAM görsellerinin oluşturulması.
