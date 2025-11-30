@@ -1,5 +1,5 @@
 # User requested ignores
-data/
+/data/
 yolofiles/
 
 # Python standard ignores
