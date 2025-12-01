@@ -1,0 +1,97 @@
+[
+    {
+        "file_name": "white_dress.jpg",
+        "bbox": [
+            34,
+            9,
+            148,
+            257
+        ],
+        "predictions": {
+            "Category": "Dress",
+            "Style": "Casual",
+            "Color": "Black"
+        },
+        "raw_ids": {
+            "category_id": 40,
+            "style_id": 0,
+            "color_id": 0
+        }
+    },
+    {
+        "file_name": "red_dress.jpg",
+        "bbox": [
+            32,
+            20,
+            219,
+            217
+        ],
+        "predictions": {
+            "Category": "Dress",
+            "Style": "Casual",
+            "Color": "Black"
+        },
+        "raw_ids": {
+            "category_id": 40,
+            "style_id": 0,
+            "color_id": 0
+        }
+    },
+    {
+        "file_name": "white_tshirt.jpg",
+        "bbox": [
+            37,
+            0,
+            188,
+            223
+        ],
+        "predictions": {
+            "Category": "Blouse",
+            "Style": "Casual",
+            "Color": "Black"
+        },
+        "raw_ids": {
+            "category_id": 2,
+            "style_id": 0,
+            "color_id": 0
+        }
+    },
+    {
+        "file_name": "clotehs_with_boy.jpg",
+        "bbox": [
+            69,
+            0,
+            174,
+            222
+        ],
+        "predictions": {
+            "Category": "Blouse",
+            "Style": "Casual",
+            "Color": "Black"
+        },
+        "raw_ids": {
+            "category_id": 2,
+            "style_id": 0,
+            "color_id": 0
+        }
+    },
+    {
+        "file_name": "jean_2.jpg",
+        "bbox": [
+            35,
+            0,
+            128,
+            272
+        ],
+        "predictions": {
+            "Category": "Jeans",
+            "Style": "Casual",
+            "Color": "Black"
+        },
+        "raw_ids": {
+            "category_id": 25,
+            "style_id": 0,
+            "color_id": 0
+        }
+    }
+]

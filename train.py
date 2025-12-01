@@ -31,10 +31,12 @@ def train(args):
         print("Error: Dataset is empty. Please check the data directory.")
         return
 
-    train_loader = DataLoader(train_dataset, batch_size=args.batch_size, shuffle=True, num_workers=4)
+    train_loader = DataLoader(train_dataset, batch_size=args.batch_size, shuffle=True, num_workers=0)
 
     # Model
-    model = MultiTaskClassifier(num_categories=50, num_styles=10, num_colors=15).to(device)
+    # num_styles=11 (10 mapped + 1 Other)
+    # num_colors=16 (15 mapped + 1 Other)
+    model = MultiTaskClassifier(num_categories=50, num_styles=11, num_colors=16).to(device)
 
     # Loss and Optimizer
     criterion = nn.CrossEntropyLoss()

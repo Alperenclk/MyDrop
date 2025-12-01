@@ -1,6 +1,7 @@
 # User requested ignores
 /data/
 yolofiles/
+checkpoints/
 
 # Python standard ignores
 __pycache__/
