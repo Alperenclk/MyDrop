@@ -30,7 +30,8 @@ class ClothingDetector:
             list: Bounding box [x1, y1, x2, y2].
         """
         # Run inference
-        results = self.model(image_path, verbose=False)
+        # Force CPU to avoid 'torchvision::nms' CUDA error on some setups
+        results = self.model(image_path, verbose=False, device='cpu')
         
         # Process results
         for result in results:

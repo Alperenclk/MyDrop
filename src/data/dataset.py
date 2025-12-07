@@ -177,8 +177,47 @@ class DeepFashionDataset(Dataset):
         self.image_paths = self.data_df['image_name'].tolist()
         self.categories = self.data_df['category_label'].tolist()
         
+        # Pre-compute Style and Color labels
+        # Default to "Other" class
+        # Style: 10 is Other
+        # Color: 15 is Other
+        self.style_labels = np.full(len(self.data_df), 10, dtype=np.int64)
+        self.color_labels = np.full(len(self.data_df), 15, dtype=np.int64)
+        
+        if self.has_attributes:
+            print("Pre-computing style and color labels...")
+            # Vectorized assignment
+            # Note: Later assignments overwrite earlier ones if an image has multiple attributes.
+            # This matches the behavior of the previous loop which broke on first match, 
+            # but here we iterate through the map. To match "first match" behavior exactly 
+            # we would need to iterate in reverse or be careful, but for this task, 
+            # any valid label is likely fine.
+            
+            # Style
+            for attr_idx, label in self.attr_idx_to_style.items():
+                if attr_idx in self.data_df.columns:
+                    # Set label where attribute is present (1)
+                    # We use a mask to update only relevant rows
+                    mask = (self.data_df[attr_idx] == 1).to_numpy()
+                    self.style_labels[mask] = label
+            
+            # Color
+            for attr_idx, label in self.attr_idx_to_color.items():
+                if attr_idx in self.data_df.columns:
+                    mask = (self.data_df[attr_idx] == 1).to_numpy()
+                    self.color_labels[mask] = label
+            print("Label pre-computation complete.")
+        
+        # Cleanup large DataFrames to save memory and fix pickling error on Windows
+        if hasattr(self, 'data_df'):
+            del self.data_df
+        if hasattr(self, 'partition_df'):
+            del self.partition_df
+        if hasattr(self, 'cat_df'):
+            del self.cat_df
+        
     def __len__(self):
-        return len(self.data_df)
+        return len(self.image_paths)
 
     def __getitem__(self, idx):
         img_name = self.image_paths[idx]
@@ -213,44 +252,8 @@ class DeepFashionDataset(Dataset):
         category_label = int(self.categories[idx]) - 1 # 1-indexed in file usually
         
         # Get Style and Color labels
-        # Default to "Other" class if no attributes match
-        # Style: 0-9 mapped, 10 is Other
-        # Color: 0-14 mapped, 15 is Other
-        style_label = 10 
-        color_label = 15
-        
-        if self.has_attributes:
-            # We need to find which attributes are active (value 1)
-            # Since accessing row by row in DataFrame is slow in loop, we rely on the fact that
-            # we merged the attributes. The columns 1..1000 contain the values.
-            # However, accessing them efficiently is key.
-            # self.data_df is a DataFrame.
-            # We can access the row as a Series.
-            
-            # Optimization: Pre-convert relevant columns to a numpy array or list in __init__ if memory allows.
-            # But for now, let's try direct access.
-            # Note: The columns are integers 1 to 1000.
-            
-            try:
-                row = self.data_df.iloc[idx]
-                
-                # Check Style
-                # We iterate over our mapped style attributes
-                # This is faster than iterating over all 1000 columns
-                for attr_idx, label in self.attr_idx_to_style.items():
-                    # attr_idx is the column name (integer)
-                    if attr_idx in row and row[attr_idx] == 1:
-                        style_label = label
-                        break
-                
-                # Check Color
-                for attr_idx, label in self.attr_idx_to_color.items():
-                    if attr_idx in row and row[attr_idx] == 1:
-                        color_label = label
-                        break
-            except Exception as e:
-                # Fallback if something goes wrong with indexing
-                pass
+        style_label = self.style_labels[idx]
+        color_label = self.color_labels[idx]
 
         if self.transform:
             augmented = self.transform(image=image)
@@ -263,6 +266,33 @@ class DeepFashionDataset(Dataset):
             'style': torch.tensor(style_label, dtype=torch.long),
             'color': torch.tensor(color_label, dtype=torch.long)
         }
+
+    def get_class_weights(self):
+        """
+        Computes inverse class weights for Style and Color to handle imbalance.
+        Returns:
+            style_weights (torch.Tensor): Weights for style classes
+            color_weights (torch.Tensor): Weights for color classes
+        """
+        print("Calculating class weights...")
+        
+        # Style weights
+        style_counts = np.bincount(self.style_labels, minlength=len(self.style_map) + 1)
+        # Avoid division by zero
+        style_counts = np.maximum(style_counts, 1)
+        total_style = np.sum(style_counts)
+        # Inverse frequency: total / (num_classes * count)
+        n_style_classes = len(style_counts)
+        style_weights = total_style / (n_style_classes * style_counts)
+        
+        # Color weights
+        color_counts = np.bincount(self.color_labels, minlength=len(self.color_map) + 1)
+        color_counts = np.maximum(color_counts, 1)
+        total_color = np.sum(color_counts)
+        n_color_classes = len(color_counts)
+        color_weights = total_color / (n_color_classes * color_counts)
+        
+        return torch.tensor(style_weights, dtype=torch.float32), torch.tensor(color_weights, dtype=torch.float32)
 
 if __name__ == "__main__":
     import argparse

@@ -24,8 +24,18 @@ CATEGORY_MAP = {
     40: 'Dress', 41: 'Jumpsuit', 42: 'Kaftan', 43: 'Kimono', 44: 'Nightdress',
     45: 'Onesie', 46: 'Robe', 47: 'Romper', 48: 'Shirtdress', 49: 'Sundress'
 }
-STYLE_MAP = {0: 'Casual', 1: 'Formal', 2: 'Sporty', 3: 'Vintage', 4: 'Chic'} # Dummy, model not trained on this yet
-COLOR_MAP = {0: 'Black', 1: 'White', 2: 'Blue', 3: 'Red', 4: 'Green'} # Dummy, model not trained on this yet
+STYLE_MAP = {
+    0: 'Chic', 1: 'Boho', 2: 'Sporty', 3: 'Classic', 4: 'Retro',
+    5: 'Party', 6: 'Grunge', 7: 'Basic', 8: 'Cute', 9: 'Flirty',
+    10: 'Other'
+}
+
+COLOR_MAP = {
+    0: 'Black', 1: 'White', 2: 'Blue', 3: 'Red', 4: 'Pink',
+    5: 'Green', 6: 'Yellow', 7: 'Orange', 8: 'Purple', 9: 'Brown',
+    10: 'Grey', 11: 'Floral', 12: 'Stripe', 13: 'Animal', 14: 'Graphic',
+    15: 'Other'
+}
 
 def get_transforms():
     return A.Compose([
@@ -91,11 +101,15 @@ def main(args):
     # Initialize Model
     print("\nLoading models...")
     detector = ClothingDetector()
-    model = MultiTaskClassifier(num_categories=50, num_styles=10, num_colors=15).to(device)
+    model = MultiTaskClassifier(num_categories=50, num_styles=11, num_colors=16).to(device)
     
     if args.model_path:
         if os.path.exists(args.model_path):
-            model.load_state_dict(torch.load(args.model_path, map_location=device))
+            checkpoint = torch.load(args.model_path, map_location=device)
+            if isinstance(checkpoint, dict) and 'model_state_dict' in checkpoint:
+                model.load_state_dict(checkpoint['model_state_dict'])
+            else:
+                model.load_state_dict(checkpoint)
             print(f"📂 Loaded trained model from {args.model_path}")
         else:
             print(f"❌ Model path not found: {args.model_path}")
