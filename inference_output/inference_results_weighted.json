@@ -1,21 +1,21 @@
 [
     {
-        "file_name": "tshirt_blue.jpg",
+        "file_name": "dress_white.jpg",
         "bbox": [
-            26,
-            9,
-            145,
-            274
+            61,
+            3,
+            150,
+            266
         ],
         "predictions": {
-            "Category": "Tee",
-            "Style": "Other",
-            "Color": "Other"
+            "Category": "Dress",
+            "Style": "Cute",
+            "Color": "Stripe"
         },
         "raw_ids": {
-            "category_id": 17,
-            "style_id": 10,
-            "color_id": 15
+            "category_id": 40,
+            "style_id": 8,
+            "color_id": 12
         }
     },
     {
@@ -28,31 +28,12 @@
         ],
         "predictions": {
             "Category": "Tee",
-            "Style": "Other",
+            "Style": "Basic",
             "Color": "Other"
         },
         "raw_ids": {
             "category_id": 17,
-            "style_id": 10,
-            "color_id": 15
-        }
-    },
-    {
-        "file_name": "tshirt_white.jpg",
-        "bbox": [
-            17,
-            0,
-            181,
-            234
-        ],
-        "predictions": {
-            "Category": "Tee",
-            "Style": "Other",
-            "Color": "Other"
-        },
-        "raw_ids": {
-            "category_id": 17,
-            "style_id": 10,
+            "style_id": 7,
             "color_id": 15
         }
     },
@@ -66,12 +47,12 @@
         ],
         "predictions": {
             "Category": "Dress",
-            "Style": "Other",
+            "Style": "Party",
             "Color": "Red"
         },
         "raw_ids": {
             "category_id": 40,
-            "style_id": 10,
+            "style_id": 5,
             "color_id": 3
         }
     },
@@ -85,32 +66,13 @@
         ],
         "predictions": {
             "Category": "Jeans",
-            "Style": "Other",
-            "Color": "Other"
+            "Style": "Classic",
+            "Color": "Blue"
         },
         "raw_ids": {
             "category_id": 25,
-            "style_id": 10,
-            "color_id": 15
-        }
-    },
-    {
-        "file_name": "dress_white.jpg",
-        "bbox": [
-            61,
-            3,
-            150,
-            266
-        ],
-        "predictions": {
-            "Category": "Dress",
-            "Style": "Other",
-            "Color": "Graphic"
-        },
-        "raw_ids": {
-            "category_id": 40,
-            "style_id": 10,
-            "color_id": 14
+            "style_id": 3,
+            "color_id": 2
         }
     },
     {
@@ -123,12 +85,50 @@
         ],
         "predictions": {
             "Category": "Jeans",
-            "Style": "Other",
-            "Color": "Other"
+            "Style": "Classic",
+            "Color": "Blue"
         },
         "raw_ids": {
             "category_id": 25,
+            "style_id": 3,
+            "color_id": 2
+        }
+    },
+    {
+        "file_name": "tshirt_blue.jpg",
+        "bbox": [
+            26,
+            9,
+            145,
+            274
+        ],
+        "predictions": {
+            "Category": "Tee",
+            "Style": "Other",
+            "Color": "Graphic"
+        },
+        "raw_ids": {
+            "category_id": 17,
             "style_id": 10,
+            "color_id": 14
+        }
+    },
+    {
+        "file_name": "tshirt_white.jpg",
+        "bbox": [
+            17,
+            0,
+            181,
+            234
+        ],
+        "predictions": {
+            "Category": "Tee",
+            "Style": "Basic",
+            "Color": "Other"
+        },
+        "raw_ids": {
+            "category_id": 17,
+            "style_id": 7,
             "color_id": 15
         }
     }
